@@ -1,0 +1,723 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BEAT LINE TSURUOKA | ダンススタジオ公式サイト</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9Qk4Ik3fi4z30L5EI338ZTvAyioNg==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        main: '#F5E6A3',
+                        mainDark: '#E6D27A',
+                        accent: '#8B5CF6',
+                        accentDark: '#7C3AED',
+                        textBlue: '#1E3A8A',
+                        textBlueLight: '#2563EB',
+                    },
+                    fontFamily: {
+                        montserrat: ['Montserrat', 'sans-serif'],
+                        poppins: ['Poppins', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        html { scroll-behavior: smooth; }
+        body { font-family: 'Poppins', sans-serif; }
+         .hero-bg {
+            background: #F5E6A3;
+         }
+        .gradient-text {
+            background: linear-gradient(135deg, #F5E6A3 0%, #8B5CF6 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .card-hover:hover { transform: translateY(-8px); box-shadow: 0 20px 40px rgba(139, 92, 246, 0.2); }
+        .card-hover { transition: all 0.3s ease; }
+        .btn-primary { background: linear-gradient(135deg, #8B5CF6 0%, #6D28D9 100%); transition: all 0.3s ease; }
+        .btn-primary:hover { transform: scale(1.05); box-shadow: 0 10px 30px rgba(139, 92, 246, 0.4); }
+        .btn-accent { background: linear-gradient(135deg, #F5E6A3 0%, #E6D27A 100%); color: #1E3A8A; transition: all 0.3s ease; }
+        .btn-accent:hover { transform: scale(1.05); box-shadow: 0 10px 30px rgba(245, 230, 163, 0.5); }
+        .instructor-img { transition: transform 0.3s ease; }
+        .instructor-card:hover .instructor-img { transform: scale(1.05); }
+        .pricing-popular { border: 3px solid #8B5CF6; position: relative; }
+        .popular-badge { position: absolute; top: -14px; left: 50%; transform: translateX(-50%); background: linear-gradient(135deg, #8B5CF6, #6D28D9); color: white; padding: 4px 20px; border-radius: 20px; font-size: 0.8rem; font-weight: 600; }
+        .faq-content { max-height: 0; overflow: hidden; transition: max-height 0.3s ease; }
+        .faq-content.open { max-height: 500px; }
+        .faq-icon { transition: transform 0.3s ease; }
+        .faq-icon.rotate { transform: rotate(180deg); }
+        @keyframes pulse-slow { 0%, 100% { opacity: 1; } 50% { opacity: 0.7; } }
+        .animate-pulse-slow { animation: pulse-slow 3s infinite; }
+    </style>
+</head>
+<body class="bg-main text-textBlue font-poppins">
+
+    <!-- ==================== Header ==================== -->
+    <header class="fixed top-0 left-0 w-full z-50 bg-white/95 backdrop-blur-sm shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16 lg:h-20">
+                <!-- Logo -->
+                <a href="#home" class="flex items-center space-x-2">
+                    <i class="fas fa-music text-2xl text-accent"></i>
+                    <span class="text-xl lg:text-2xl font-bold font-montserrat text-textBlue">BEAT LINE<span class="text-accent"> TSURUOKA</span></span>
+                </a>
+                <!-- Navigation -->
+                <nav class="hidden md:flex items-center space-x-8">
+                    <a href="#home" class="text-sm font-medium text-gray-700 hover:text-accent transition-colors">Home</a>
+                    <a href="#classes" class="text-sm font-medium text-gray-700 hover:text-accent transition-colors">Classes</a>
+                    <a href="#instructors" class="text-sm font-medium text-gray-700 hover:text-accent transition-colors">Instructors</a>
+                    <a href="#schedule" class="text-sm font-medium text-gray-700 hover:text-accent transition-colors">Schedule</a>
+                    <a href="#access" class="text-sm font-medium text-gray-700 hover:text-accent transition-colors">Access</a>
+                </nav>
+                <!-- CTA Button -->
+                <a href="#contact" class="hidden md:inline-block btn-primary text-white text-sm font-semibold px-6 py-2.5 rounded-full">
+                    無料体験予約する
+                </a>
+                <!-- Mobile Menu Button -->
+                <button id="mobileMenuBtn" class="md:hidden text-gray-700 text-2xl">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+        </div>
+        <!-- Mobile Menu -->
+        <div id="mobileMenu" class="hidden md:hidden bg-white border-t">
+            <nav class="flex flex-col px-4 py-4 space-y-3">
+                <a href="#home" class="text-gray-700 hover:text-accent py-2">Home</a>
+                <a href="#classes" class="text-gray-700 hover:text-accent py-2">Classes</a>
+                <a href="#instructors" class="text-gray-700 hover:text-accent py-2">Instructors</a>
+                <a href="#schedule" class="text-gray-700 hover:text-accent py-2">Schedule</a>
+                <a href="#access" class="text-gray-700 hover:text-accent py-2">Access</a>
+                <a href="#contact" class="btn-primary text-white text-center font-semibold px-6 py-2.5 rounded-full mt-2">無料体験予約する</a>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <!-- ==================== Hero Section ==================== -->
+        <section id="home" class="hero-bg min-h-screen flex items-center justify-center relative">
+
+            <div class="relative z-10 text-center px-4 sm:px-6 lg:px-8 max-w-4xl mx-auto">
+<p class="text-textBlueLight text-lg sm:text-xl font-medium mb-4 tracking-wider uppercase animate-pulse-slow">Dance Studio in Tsuruoka</p>
+                 <h1 class="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold font-montserrat text-textBlue leading-tight mb-6">
+                    Move with the beat,<br>Express your soul.
+                 </h1>
+                 <p class="text-textBlue/80 text-base sm:text-lg lg:text-xl max-w-2xl mx-auto mb-10 leading-relaxed">
+                    初心者から上級者まで、多彩なクラスでダンスの可能性を広げよう。<br class="hidden sm:block">
+                    あなたのストーリーを、ダンスで表現しよう。
+                </p>
+                <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+                    <a href="#contact" class="btn-primary text-white text-lg font-semibold px-10 py-4 rounded-full w-full sm:w-auto text-center">
+                        <i class="fas fa-calendar-check mr-2"></i>無料体験レッスンを申し込む
+                    </a>
+                     <a href="#classes" class="border-2 border-textBlue/60 text-textBlue text-lg font-semibold px-10 py-4 rounded-full hover:bg-textBlue/10 transition-all w-full sm:w-auto text-center">
+                        <i class="fas fa-play-circle mr-2"></i>クラスを見る
+                    </a>
+                </div>
+            </div>
+            <!-- Scroll Indicator -->
+            <div class="absolute bottom-8 left-1/2 transform -translate-x-1/2 animate-bounce">
+                <a href="#about" class="text-textBlue text-3xl"><i class="fas fa-chevron-down"></i></a>
+            </div>
+        </section>
+
+        <!-- ==================== About Studio ==================== -->
+      <section id="about" class="py-20 lg:py-28 bg-white/80">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-16">
+                    <span class="text-accent font-semibold text-sm uppercase tracking-wider">About Us</span>
+                    <h2 class="text-3xl sm:text-4xl lg:text-5xl font-bold font-montserrat text-textBlue mt-3">スタジオの特徴</h2>
+                    <p class="text-gray-600 mt-4 max-w-xl mx-auto">BEAT LINE TSURUOKAは、庄内地区で唯一のストリートダンス専門のスタジオです。<br>経験や年齢を問わず、すべてのダンサーをサポートします。</p>
+                </div>
+                <!-- Cards -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8 lg:gap-10">
+                    <!-- Card 1 -->
+                    <div class="card-hover bg-gray-50 rounded-2xl overflow-hidden shadow-lg">
+                        <div class="h-52 bg-gradient-to-br from-accent/20 to-main/30 flex items-center justify-center">
+                            <i class="fas fa-layer-group text-6xl text-accent"></i>
+                        </div>
+                        <div class="p-6 lg:p-8">
+                            <h3 class="text-xl font-bold font-montserrat text-textBlue mb-3">最新設備のフロア</h3>
+                            <p class="text-gray-600 leading-relaxed">専用に設計されたダンスフロアと、高音質サウンドシステム完備。快適な空間で、思う存分踊れます。</p>
+                        </div>
+                    </div>
+                    <!-- Card 2 -->
+                    <div class="card-hover bg-gray-50 rounded-2xl overflow-hidden shadow-lg">
+                        <div class="h-52 bg-gradient-to-br from-main/30 to-accent/20 flex items-center justify-center">
+                            <i class="fas fa-users text-6xl text-textBlueLight"></i>
+                        </div>
+                        <div class="p-6 lg:p-8">
+                            <h3 class="text-xl font-bold font-montserrat text-textBlue mb-3">少人数制クラス</h3>
+                            <p class="text-gray-600 leading-relaxed">最大6名までの少人数制で、講師が一人ひとりにしっかりフォロー。初心者でも安心です。</p>
+                        </div>
+                    </div>
+                    <!-- Card 3 -->
+                    <div class="card-hover bg-gray-50 rounded-2xl overflow-hidden shadow-lg">
+                        <div class="h-52 bg-gradient-to-br from-textBlueLight/20 to-accent/20 flex items-center justify-center">
+                            <i class="fas fa-star text-6xl text-accent"></i>
+                        </div>
+                        <div class="p-6 lg:p-8">
+                            <h3 class="text-xl font-bold font-montserrat text-textBlue mb-3">プロ講師陣</h3>
+                            <p class="text-gray-600 leading-relaxed">全国コンペ入賞経験や、プロダンサーとしての活躍を持つ講師が直接指導します。</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== Classes ==================== -->
+        <section id="classes" class="py-20 lg:py-28 bg-main/50">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-16">
+                    <span class="text-accent font-semibold text-sm uppercase tracking-wider">Classes</span>
+                    <h2 class="text-3xl sm:text-4xl lg:text-5xl font-bold font-montserrat text-textBlue mt-3">クラス案内</h2>
+                    <p class="text-gray-600 mt-4 max-w-xl mx-auto">あなたのレベルに合わせたクラスをご用意しています。</p>
+                </div>
+                <!-- Class Grid -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <!-- HIP-HOP -->
+                    <div class="card-hover bg-white rounded-2xl shadow-lg overflow-hidden border border-gray-100">
+                        <div class="h-48 bg-gradient-to-br from-accent to-textBlueLight flex items-center justify-center">
+                            <i class="fas fa-drum text-5xl text-white"></i>
+                        </div>
+                        <div class="p-6">
+                            <div class="flex items-center justify-between mb-2">
+                                <h3 class="text-xl font-bold font-montserrat text-textBlue">HIP-HOP</h3>
+                                <span class="bg-accent/10 text-accent text-xs font-semibold px-3 py-1 rounded-full">All Levels</span>
+                            </div>
+                             <p class="text-gray-600 text-sm mb-4">トリートカルチャーの根幹をなすジャンル！単なる「ステップ」ではなく「ビートへの身体反応」と「文化」が核心です。</p>
+                            <div class="space-y-2 text-sm text-gray-500">
+                                <p><i class="fas fa-calendar-alt text-accent mr-2"></i>月・水・金 10:00〜</p>
+                                <p><i class="fas fa-clock text-accent mr-2"></i>18:30〜 / 20:00〜</p>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- LOCK -->
+                    <div class="card-hover bg-white rounded-2xl shadow-lg overflow-hidden border border-gray-100">
+                        <div class="h-48 bg-gradient-to-br from-mainDark to-accent flex items-center justify-center">
+                            <i class="fas fa-bolt text-5xl text-textBlue"></i>
+                        </div>
+                        <div class="p-6">
+                            <div class="flex items-center justify-between mb-2">
+                                <h3 class="text-xl font-bold font-montserrat text-textBlue">LOCK</h3>
+                                <span class="bg-main/50 text-textBlue text-xs font-semibold px-3 py-1 rounded-full">Beginner+</span>
+                            </div>
+                            <p class="text-gray-600 text-sm mb-4">素早いロック動作とファンキーな動きが特徴、ストリートダンスの基本。</p>
+                            <div class="space-y-2 text-sm text-gray-500">
+                                <p><i class="fas fa-calendar-alt text-accent mr-2"></i>火・木 11:00〜</p>
+                                <p><i class="fas fa-clock text-accent mr-2"></i>19:00〜 / 20:30〜</p>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- LOCK -->
+                    <div class="card-hover bg-white rounded-2xl shadow-lg overflow-hidden border border-gray-100">
+                        <div class="h-48 bg-gradient-to-br from-textBlueLight to-accentDark flex items-center justify-center">
+                            <i class="fas fa-wind text-5xl text-white"></i>
+                        </div>
+                        <div class="p-6">
+                            <div class="flex items-center justify-between mb-2">
+                                <h3 class="text-xl font-bold font-montserrat text-textBlue">POP</h3>
+                                <span class="bg-accent/10 text-accent text-xs font-semibold px-3 py-1 rounded-full">Intermediate+</span>
+                            </div>
+                            <p class="text-gray-600 text-sm mb-4">ポッピングやローイングなど、ストリートダンスのテクニックを学ぶ、ポップ系ダンスの基本。</p>
+                            <div class="space-y-2 text-sm text-gray-500">
+                                <p><i class="fas fa-calendar-alt text-accent mr-2"></i>水・金 19:00〜</p>
+                                <p><i class="fas fa-clock text-accent mr-2"></i>20:30〜（上級クラス）</p>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- BREAKIN' -->
+                    <div class="card-hover bg-white rounded-2xl shadow-lg overflow-hidden border border-gray-100">
+                        <div class="h-48 bg-gradient-to-br from-accent to-mainDark flex items-center justify-center">
+                            <i class="fas fa-shoe-prints text-5xl text-white"></i>
+                        </div>
+                        <div class="p-6">
+                            <div class="flex items-center justify-between mb-2">
+                                <h3 class="text-xl font-bold font-montserrat text-textBlue">BREAKIN'</h3>
+                                <span class="bg-main/50 text-textBlue text-xs font-semibold px-3 py-1 rounded-full">Beginner</span>
+                            </div>
+                            <p class="text-gray-600 text-sm mb-4">ブレイクダンスの基本から上級テクニックまで、パワーとスピードを追求するストリートダンス。</p>
+                            <div class="space-y-2 text-sm text-gray-500">
+                                <p><i class="fas fa-calendar-alt text-accent mr-2"></i>月・木 10:30〜</p>
+                                <p><i class="fas fa-clock text-accent mr-2"></i>14:00〜（初心者）</p>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- WAACK -->
+                    <div class="card-hover bg-white rounded-2xl shadow-lg overflow-hidden border border-gray-100 sm:col-span-2 lg:col-span-1">
+                        <div class="h-48 bg-gradient-to-br from-main to-textBlueLight flex items-center justify-center">
+                            <i class="fas fa-video text-5xl text-textBlue"></i>
+                        </div>
+                        <div class="p-6">
+                            <div class="flex items-center justify-between mb-2">
+                                <h3 class="text-xl font-bold font-montserrat text-textBlue">WAACK</h3>
+                                <span class="bg-accent/10 text-accent text-xs font-semibold px-3 py-1 rounded-full">All Levels</span>
+                            </div>
+                            <p class="text-gray-600 text-sm mb-4">人気のWAACK曲振り付けを、楽しく学んでいきましょう！</p>
+                            <div class="space-y-2 text-sm text-gray-500">
+                                <p><i class="fas fa-calendar-alt text-accent mr-2"></i>火・金 18:30〜</p>
+                                <p><i class="fas fa-clock text-accent mr-2"></i>20:00〜（上級カバー）</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== Instructors ==================== -->
+        <section id="instructors" class="py-20 lg:py-28 bg-main/50">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-16">
+                    <span class="text-accent font-semibold text-sm uppercase tracking-wider">Instructors</span>
+                    <h2 class="text-3xl sm:text-4xl lg:text-5xl font-bold font-montserrat text-textBlue mt-3">インストラクター紹介</h2>
+                    <p class="text-gray-600 mt-4 max-w-xl mx-auto">熱意とスキルを持つ講師陣が、あなたのダンスをサポートします。</p>
+                </div>
+                <!-- Instructors Grid -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 lg:gap-10">
+                    <!-- Instructor 1 -->
+                    <div class="instructor-card card-hover text-center bg-gray-50 rounded-2xl p-6 lg:p-8">
+<div class="w-32 h-32 mx-auto mb-6 rounded-2xl bg-accent/20 flex items-center justify-center instructor-img">
+                             <i class="fas fa-user text-4xl text-textBlue"></i>
+                        </div>
+                        <h3 class="text-xl font-bold font-montserrat text-textBlue">Yuki Tanaka</h3>
+                        <p class="text-accent text-sm font-semibold mt-1">LOCK</p>
+                        <p class="text-gray-600 text-sm mt-4 leading-relaxed">東京のダンスチーム「FLAVOR」所属。国内外のステージ経験を活かし、初心者から上級者まで幅広く指導。</p>
+                        <div class="mt-4 flex justify-center space-x-3">
+                            <a href="#" class="text-gray-400 hover:text-accent transition"><i class="fab fa-instagram"></i></a>
+                            <a href="#" class="text-gray-400 hover:text-accent transition"><i class="fab fa-youtube"></i></a>
+                        </div>
+                    </div>
+                    <!-- Instructor 2 -->
+                    <div class="instructor-card card-hover text-center bg-gray-50 rounded-2xl p-6 lg:p-8">
+<div class="w-32 h-32 mx-auto mb-6 rounded-2xl bg-gradient-to-br from-textBlueLight to-accent flex items-center justify-center instructor-img">
+                            <i class="fas fa-user text-4xl text-white"></i>
+                        </div>
+                        <h3 class="text-xl font-bold font-montserrat text-textBlue">Miku Sato</h3>
+                        <p class="text-accent text-sm font-semibold mt-1">WAACK</p>
+                        <p class="text-gray-600 text-sm mt-4 leading-relaxed">20歳よりロサンゼルスに留学し、レジェストダンサー達とのスタジオ練習やバトル文化を直接体験し、独自のクオリティを確立。</p>
+                        <div class="mt-4 flex justify-center space-x-3">
+                            <a href="#" class="text-gray-400 hover:text-accent transition"><i class="fab fa-instagram"></i></a>
+                            <a href="#" class="text-gray-400 hover:text-accent transition"><i class="fab fa-tiktok"></i></a>
+                        </div>
+                    </div>
+                    <!-- Instructor 3 -->
+                    <div class="instructor-card card-hover text-center bg-gray-50 rounded-2xl p-6 lg:p-8">
+                         <div class="w-32 h-32 mx-auto mb-6 rounded-2xl bg-gradient-to-br from-mainDark to-textBlueLight flex items-center justify-center instructor-img">
+                            <i class="fas fa-user text-4xl text-white"></i>
+                        </div>
+                        <h3 class="text-xl font-bold font-montserrat text-textBlue">Ren Kobayashi</h3>
+                        <p class="text-accent text-sm font-semibold mt-1">BREAKIN'</p>
+                        <p class="text-gray-600 text-sm mt-4 leading-relaxed">プロダンサーとしてPV出演、ミュージカル・舞台バックダンサーを担当。近年はダンススクール・企業研修でのキッズ～大人向けクラスを中心に指導。</p>
+                        <div class="mt-4 flex justify-center space-x-3">
+                            <a href="#" class="text-gray-400 hover:text-accent transition"><i class="fab fa-instagram"></i></a>
+                            <a href="#" class="text-gray-400 hover:text-accent transition"><i class="fab fa-youtube"></i></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== Pricing & Plans ==================== -->
+        <section id="pricing" class="py-20 lg:py-28 bg-main/50">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-16">
+                    <span class="text-accent font-semibold text-sm uppercase tracking-wider">Pricing</span>
+                    <h2 class="text-3xl sm:text-4xl lg:text-5xl font-bold font-montserrat text-textBlue mt-3">料金プラン</h2>
+                    <p class="text-gray-600 mt-4 max-w-xl mx-auto">あなたのライフスタイルに合わせたプランをお選びいただけます。</p>
+                </div>
+                <!-- Pricing Cards -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8 lg:gap-10 items-start">
+                    <!-- Single Class -->
+                    <div class="card-hover bg-white rounded-2xl shadow-lg p-8 border border-gray-100 text-center">
+                        <h3 class="text-xl font-bold font-montserrat text-textBlue mb-2">Single Class</h3>
+                        <p class="text-gray-500 text-sm mb-6">回数券・単発クラス</p>
+                        <div class="mb-6">
+                            <span class="text-4xl font-bold font-montserrat text-textBlue">¥3,000</span>
+                            <span class="text-gray-500 text-sm">/ 1クラス</span>
+                        </div>
+                        <ul class="space-y-3 mb-8 text-left text-sm text-gray-600">
+                            <li class="flex items-center"><i class="fas fa-check-circle text-accent mr-3"></i>どのクラスにも参加可能</li>
+                            <li class="flex items-center"><i class="fas fa-check-circle text-accent mr-3"></i>初心者向けクラス含む</li>
+                            <li class="flex items-center"><i class="fas fa-check-circle text-accent mr-3"></i>60分レッスン</li>
+                            <li class="flex items-center"><i class="fas fa-check-circle text-accent mr-3"></i>教材・ウェア貸出あり</li>
+                        </ul>
+                        <a href="#contact" class="block w-full py-3 px-6 border-2 border-accent text-accent font-semibold rounded-full hover:bg-accent hover:text-white transition-all">
+                            申し込む
+                        </a>
+                    </div>
+                    <!-- Monthly Regular (Popular) -->
+                    <div class="card-hover pricing-popular bg-white rounded-2xl shadow-xl p-8 border border-gray-100 text-center transform md:-translate-y-4">
+                        <span class="popular-badge"><i class="fas fa-star mr-1"></i>おすすめ</span>
+                        <h3 class="text-xl font-bold font-montserrat text-textBlue mt-6 mb-2">Monthly Regular</h3>
+                        <p class="text-gray-500 text-sm mb-6">月謝プラン（週1回）</p>
+                        <div class="mb-6">
+                            <span class="text-4xl font-bold font-montserrat text-accent">¥7,500</span>
+                            <span class="text-gray-500 text-sm">/ 月額</span>
+                        </div>
+                        <ul class="space-y-3 mb-8 text-left text-sm text-gray-600">
+                            <li class="flex items-center"><i class="fas fa-check-circle text-accent mr-3"></i>週1回受け放題</li>
+                            <li class="flex items-center"><i class="fas fa-check-circle text-accent mr-3"></i>全クラスから選択可能</li>
+                            <li class="flex items-center"><i class="fas fa-check-circle text-accent mr-3"></i>イベント優先参加</li>
+                            <li class="flex items-center"><i class="fas fa-check-circle text-accent mr-3"></i>オンライン教材無料</li>
+                            <li class="flex items-center"><i class="fas fa-check-circle text-accent mr-3"></i>月2回まで休学可能</li>
+                        </ul>
+                        <a href="#contact" class="block w-full py-3 px-6 btn-primary text-white font-semibold rounded-full">
+                            申し込む
+                        </a>
+                    </div>
+                    <!-- Annual Plan -->
+                    <div class="card-hover bg-white rounded-2xl shadow-lg p-8 border-2 border-mainDark/50 text-center relative">
+                        <span class="absolute top-4 right-4 bg-main text-textBlue text-xs font-bold px-3 py-1 rounded-full">SAVE 20%</span>
+                        <h3 class="text-xl font-bold font-montserrat text-textBlue mt-8 mb-2">Annual Plan</h3>
+                        <p class="text-gray-500 text-sm mb-6">年間契約プラン</p>
+                        <div class="mb-6">
+                            <span class="text-4xl font-bold font-montserrat text-textBlue">¥6,000</span>
+                            <span class="text-gray-500 text-sm">/ 月額（年額払い）</span>
+                        </div>
+                        <ul class="space-y-3 mb-8 text-left text-sm text-gray-600">
+                            <li class="flex items-center"><i class="fas fa-check-circle text-accent mr-3"></i>全プランの恩恵を1年間</li>
+                            <li class="flex items-center"><i class="fas fa-check-circle text-accent mr-3"></i>年会費無料</li>
+                            <li class="flex items-center"><i class="fas fa-check-circle text-accent mr-3"></i>スペシャルイベント招待</li>
+                            <li class="flex items-center"><i class="fas fa-check-circle text-accent mr-3"></i>オリジナルグッズ割引</li>
+                            <li class="flex items-center"><i class="fas fa-check-circle text-accent mr-3"></i>無料ワークショップ参加</li>
+                        </ul>
+                        <a href="#contact" class="block w-full py-3 px-6 btn-accent font-semibold rounded-full">
+                            申し込む
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== FAQ / Notice ==================== -->
+        <section id="faq" class="py-20 lg:py-28 bg-main/50">
+            <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-16">
+                    <span class="text-accent font-semibold text-sm uppercase tracking-wider">FAQ</span>
+                    <h2 class="text-3xl sm:text-4xl lg:text-5xl font-bold font-montserrat text-textBlue mt-3">よくある質問</h2>
+                </div>
+                <!-- FAQ Accordion -->
+                <div class="space-y-4">
+                    <!-- FAQ 1 -->
+                    <div class="border border-gray-200 rounded-xl overflow-hidden">
+                        <button class="faq-btn w-full flex items-center justify-between p-5 text-left bg-gray-50 hover:bg-gray-100 transition" onclick="toggleFaq(this)">
+                            <span class="font-semibold text-textBlue pr-4">未経験からでも大丈夫ですか？</span>
+                            <i class="fas fa-chevron-down faq-icon text-accent"></i>
+                        </button>
+                        <div class="faq-content bg-white">
+                            <div class="p-5 text-gray-600 leading-relaxed">
+                                <p>もちろん！当スタジオの生徒様の約70%が未経験からスタートしています。初心者向けのクラスも豊富に用意しており、基礎から丁寧に指導いたします。「ダンスは初めてだけど、やってみたい」という方、大歓迎です。</p>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- FAQ 2 -->
+                    <div class="border border-gray-200 rounded-xl overflow-hidden">
+                        <button class="faq-btn w-full flex items-center justify-between p-5 text-left bg-gray-50 hover:bg-gray-100 transition" onclick="toggleFaq(this)">
+                            <span class="font-semibold text-textBlue pr-4">服装は決まっていますか？</span>
+                            <i class="fas fa-chevron-down faq-icon text-accent"></i>
+                        </button>
+                        <div class="faq-content bg-white">
+                            <div class="p-5 text-gray-600 leading-relaxed">
+                                <p>特に決まりはありません。動きやすい服装（Tシャツとパンツなど）でお越しください。クラスによってはスニーカーが必要ですが、その際は運動靴でご来場ください。レンタルウェアも用意しております。</p>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- FAQ 3 -->
+                    <div class="border border-gray-200 rounded-xl overflow-hidden">
+                        <button class="faq-btn w-full flex items-center justify-between p-5 text-left bg-gray-50 hover:bg-gray-100 transition" onclick="toggleFaq(this)">
+                            <span class="font-semibold text-textBlue pr-4">年齢制限はありますか？</span>
+                            <i class="fas fa-chevron-down faq-icon text-accent"></i>
+                        </button>
+                        <div class="faq-content bg-white">
+                            <div class="p-5 text-gray-600 leading-relaxed">
+                                <p>特に年齢制限はありません。子供からシニアまで、すべての年代の方をお迎えしています。お子様向けのキッズクラスや、シニア向けのローインパクトクラスも開催予定です。</p>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- FAQ 4 -->
+                    <div class="border border-gray-200 rounded-xl overflow-hidden">
+                        <button class="faq-btn w-full flex items-center justify-between p-5 text-left bg-gray-50 hover:bg-gray-100 transition" onclick="toggleFaq(this)">
+                            <span class="font-semibold text-textBlue pr-4">無料体験レッスンって何がある？</span>
+                            <i class="fas fa-chevron-down faq-icon text-accent"></i>
+                        </button>
+                        <div class="faq-content bg-white">
+                            <div class="p-5 text-gray-600 leading-relaxed">
+                                <p>無料体験レッスンでは、実際のクラスに参加いただけます（60分）。レンタルウェア付きで、シューズも貸出可能です。体験後はスタジオの見学や、スタッフへの質問にもお答えします。</p>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- FAQ 5 -->
+                    <div class="border border-gray-200 rounded-xl overflow-hidden">
+                        <button class="faq-btn w-full flex items-center justify-between p-5 text-left bg-gray-50 hover:bg-gray-100 transition" onclick="toggleFaq(this)">
+                            <span class="font-semibold text-textBlue pr-4">振替・休講はできますか？</span>
+                            <i class="fas fa-chevron-down faq-icon text-accent"></i>
+                        </button>
+                        <div class="faq-content bg-white">
+                            <div class="p-5 text-gray-600 leading-relaxed">
+                                <p>月謝プランの方は、前日までにお電話またはアプリから休講申請が可能です。翌月に振替も可能です（月2回まで）。回数券は購入日から1年間有効です。</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== Schedule Preview ==================== -->
+        <section id="schedule" class="py-20 lg:py-28 bg-main/50">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-16">
+                    <span class="text-accent font-semibold text-sm uppercase tracking-wider">Schedule</span>
+                    <h2 class="text-3xl sm:text-4xl lg:text-5xl font-bold font-montserrat text-textBlue mt-3">クラススケジュール</h2>
+                    <p class="text-gray-600 mt-4 max-w-xl mx-auto">曜日と時間を選んで、お気軽にご参加ください。</p>
+                </div>
+                <!-- Schedule Table -->
+                <div class="overflow-x-auto rounded-2xl shadow-lg">
+                    <table class="w-full bg-white text-sm">
+                        <thead class="bg-gradient-to-r from-accent to-textBlueLight text-white">
+                            <tr>
+                                <th class="py-4 px-4 text-left font-semibold">時間</th>
+                                <th class="py-4 px-4 text-center font-semibold">月</th>
+                                <th class="py-4 px-4 text-center font-semibold">火</th>
+                                <th class="py-4 px-4 text-center font-semibold">水</th>
+                                <th class="py-4 px-4 text-center font-semibold">木</th>
+                                <th class="py-4 px-4 text-center font-semibold">金</th>
+                                <th class="py-4 px-4 text-center font-semibold">土</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr class="border-b border-gray-100 hover:bg-gray-50">
+                                <td class="py-3 px-4 font-medium text-textBlue">10:00〜</td>
+                                <td class="py-3 px-4 text-center"><span class="bg-accent/10 text-accent text-xs px-2 py-1 rounded-full">HIP-HOP</span></td>
+                                <td class="py-3 px-4 text-center text-gray-400">—</td>
+                                <td class="py-3 px-4 text-center"><span class="bg-accent/10 text-accent text-xs px-2 py-1 rounded-full">HIP-HOP</span></td>
+                                <td class="py-3 px-4 text-center text-gray-400">—</td>
+                                <td class="py-3 px-4 text-center"><span class="bg-accent/10 text-accent text-xs px-2 py-1 rounded-full">HIP-HOP</span></td>
+                                <td class="py-3 px-4 text-center"><span class="bg-main/50 text-textBlue text-xs px-2 py-1 rounded-full">WAACK</span></td>
+                            </tr>
+                            <tr class="border-b border-gray-100 hover:bg-gray-50">
+                                <td class="py-3 px-4 font-medium text-textBlue">11:00〜</td>
+                                <td class="py-3 px-4 text-center text-gray-400">—</td>
+                                <td class="py-3 px-4 text-center"><span class="bg-main/50 text-textBlue text-xs px-2 py-1 rounded-full">POP</span></td>
+                                <td class="py-3 px-4 text-center text-gray-400">—</td>
+                                <td class="py-3 px-4 text-center"><span class="bg-main/50 text-textBlue text-xs px-2 py-1 rounded-full">POP</span></td>
+                                <td class="py-3 px-4 text-center text-gray-400">—</td>
+                                <td class="py-3 px-4 text-center"><span class="bg-main/50 text-textBlue text-xs px-2 py-1 rounded-full">POP</span></td>
+                            </tr>
+                            <tr class="border-b border-gray-100 hover:bg-gray-50">
+                                <td class="py-3 px-4 font-medium text-textBlue">14:00〜</td>
+                                <td class="py-3 px-4 text-center text-gray-400">—</td>
+                                <td class="py-3 px-4 text-center text-gray-400">—</td>
+                                <td class="py-3 px-4 text-center text-gray-400">—</td>
+                                <td class="py-3 px-4 text-center"><span class="bg-main/50 text-textBlue text-xs px-2 py-1 rounded-full">BREAKIN'</span></td>
+                                <td class="py-3 px-4 text-center text-gray-400">—</td>
+                                <td class="py-3 px-4 text-center"><span class="bg-accent/10 text-accent text-xs px-2 py-1 rounded-full">HIP-HOP</span></td>
+                            </tr>
+                            <tr class="border-b border-gray-100 hover:bg-gray-50">
+                                <td class="py-3 px-4 font-medium text-textBlue">18:30〜</td>
+                                <td class="py-3 px-4 text-center"><span class="bg-accent/10 text-accent text-xs px-2 py-1 rounded-full">HIP-HOP</span></td>
+                                <td class="py-3 px-4 text-center"><span class="bg-main/50 text-textBlue text-xs px-2 py-1 rounded-full">WAACK</span></td>
+                                <td class="py-3 px-4 text-center"><span class="bg-accent/10 text-accent text-xs px-2 py-1 rounded-full">LOCK</span></td>
+                                <td class="py-3 px-4 text-center text-gray-400">—</td>
+                                <td class="py-3 px-4 text-center"><span class="bg-main/50 text-textBlue text-xs px-2 py-1 rounded-full">WAACK</span></td>
+                                <td class="py-3 px-4 text-center text-gray-400">—</td>
+                            </tr>
+                            <tr class="hover:bg-gray-50">
+                                <td class="py-3 px-4 font-medium text-textBlue">20:00〜</td>
+                                <td class="py-3 px-4 text-center"><span class="bg-accent/10 text-accent text-xs px-2 py-1 rounded-full">HIP-HOP</span></td>
+                                <td class="py-3 px-4 text-center"><span class="bg-main/50 text-textBlue text-xs px-2 py-1 rounded-full">BREAKIN'</span></td>
+                                <td class="py-3 px-4 text-center"><span class="bg-accent/10 text-accent text-xs px-2 py-1 rounded-full">LOCK</span></td>
+                                <td class="py-3 px-4 text-center text-gray-400">—</td>
+                                <td class="py-3 px-4 text-center"><span class="bg-accent/10 text-accent text-xs px-2 py-1 rounded-full">HIP-HOP</span></td>
+                                <td class="py-3 px-4 text-center text-gray-400">—</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== Contact / Footer ==================== -->
+        <section id="access" class="py-20 lg:py-28 bg-gradient-to-b from-gray-50 to-white">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-16">
+                    <span class="text-accent font-semibold text-sm uppercase tracking-wider">Access</span>
+                    <h2 class="text-3xl sm:text-4xl lg:text-5xl font-bold font-montserrat text-textBlue mt-3">アクセス・お問い合わせ</h2>
+                </div>
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-14">
+                    <!-- Map Placeholder -->
+                    <div class="rounded-2xl overflow-hidden shadow-lg h-80 lg:h-auto bg-gray-200 flex items-center justify-center relative">
+                        <iframe 
+                            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d15237.47946984684!2d139.7385!3d38.7493!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f131!3m3!1m2!1s0x5f27e0b5a3f1e1c1%3A0x1234567890abcdef!2sTsuruoka%2C%20Yamagata%20Prefecture!5e0!3m2!1sen!2sjp!4v1700000000000!5m2!1sen!2sjp" 
+                            width="100%" 
+                            height="100%" 
+                            style="border:0;" 
+                            allowfullscreen="" 
+                            loading="lazy" 
+                            referrerpolicy="no-referrer-when-downgrade">
+                        </iframe>
+                    </div>
+                    <!-- Contact Info -->
+                    <div id="contact" class="space-y-8">
+                        <!-- Studio Info -->
+                        <div>
+                            <h3 class="text-xl font-bold font-montserrat text-textBlue mb-4"><i class="fas fa-map-marker-alt text-accent mr-2"></i>スタジオ情報</h3>
+                            <div class="space-y-3 text-gray-600">
+                                <p><i class="fas fa-building text-accent w-5 mr-2"></i><strong>BEAT LINE TSURUOKA</strong></p>
+                                <p><i class="fas fa-map-pin text-accent w-5 mr-2"></i>〒998-0023 山形県鶴岡市中央町12-8</p>
+                                <p><i class="fas fa-phone text-accent w-5 mr-2"></i>0238-12-3456</p>
+                                <p><i class="fas fa-clock text-accent w-5 mr-2"></i>営業時間: 10:00 〜 21:00（定休日: 日曜日）</p>
+                            </div>
+                        </div>
+                        <!-- Contact Form -->
+                        <div>
+                            <h3 class="text-xl font-bold font-montserrat text-textBlue mb-4"><i class="fas fa-envelope text-accent mr-2"></i>無料体験予約</h3>
+                            <form class="space-y-4">
+                                <div>
+                                    <input type="text" placeholder="お名前" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-accent/50 text-gray-600">
+                                </div>
+                                <div>
+                                    <input type="tel" placeholder="電話番号" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-accent/50 text-gray-600">
+                                </div>
+                                <div>
+                                    <select class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-accent/50 text-gray-400">
+                                        <option value="">クラスを選択</option>
+                                        <option value="hiphop">HIP-HOP</option>
+                                        <option value="BREAKIN'">BREAKIN'</option>
+                                        <option value="LOCK">LOCK</option>
+                                        <option value="BREAKIN'">BREAKIN'</option>
+                                        <option value="kpop">WAACK</option>
+                                    </select>
+                                </div>
+                                <div>
+                                    <textarea placeholder="メッセージ（任意）" rows="3" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-accent/50 text-gray-600 resize-none"></textarea>
+                                </div>
+                                <button type="submit" class="w-full btn-primary text-white font-semibold py-3 px-6 rounded-lg">
+                                    <i class="fas fa-paper-plane mr-2"></i>送信する
+                                </button>
+                            </form>
+                        </div>
+                        <!-- SNS Links -->
+                        <div>
+                            <h3 class="text-xl font-bold font-montserrat text-textBlue mb-4"><i class="fas fa-share-alt text-accent mr-2"></i>SNS</h3>
+                            <div class="flex space-x-4">
+                                <a href="#" class="w-12 h-12 bg-gradient-to-br from-purple-500 to-pink-500 rounded-full flex items-center justify-center text-white hover:scale-110 transition-transform shadow-lg">
+                                    <i class="fab fa-instagram text-xl"></i>
+                                </a>
+                                <a href="#" class="w-12 h-12 bg-gray-800 rounded-full flex items-center justify-center text-white hover:scale-110 transition-transform shadow-lg">
+                                    <i class="fab fa-x-twitter text-xl"></i>
+                                </a>
+                                <a href="#" class="w-12 h-12 bg-gradient-to-br from-red-500 to-red-700 rounded-full flex items-center justify-center text-white hover:scale-110 transition-transform shadow-lg">
+                                    <i class="fab fa-youtube text-xl"></i>
+                                </a>
+                                <a href="#" class="w-12 h-12 bg-gradient-to-br from-blue-500 to-blue-700 rounded-full flex items-center justify-center text-white hover:scale-110 transition-transform shadow-lg">
+                                    <i class="fab fa-tiktok text-xl"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ==================== Footer ==================== -->
+    <footer class="bg-textBlue text-white py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-8">
+                <!-- Logo & Tagline -->
+                <div>
+                    <div class="flex items-center space-x-2 mb-3">
+                        <i class="fas fa-music text-2xl text-main"></i>
+                        <span class="text-xl font-bold font-montserrat">BEAT LINE<span class="text-main"> TSURUOKA</span></span>
+                    </div>
+                    <p class="text-gray-400 text-sm leading-relaxed">ダンスでつながる、庄内のコミュニティ。<br>あなたのストーリーを、ダンスで表現しよう。</p>
+                </div>
+                <!-- Quick Links -->
+                <div>
+                    <h4 class="font-semibold mb-3 text-main">Quick Links</h4>
+                    <ul class="space-y-2 text-sm text-gray-400">
+                        <li><a href="#home" class="hover:text-white transition">Home</a></li>
+                        <li><a href="#classes" class="hover:text-white transition">Classes</a></li>
+                        <li><a href="#instructors" class="hover:text-white transition">Instructors</a></li>
+                        <li><a href="#schedule" class="hover:text-white transition">Schedule</a></li>
+                        <li><a href="#access" class="hover:text-white transition">Access</a></li>
+                    </ul>
+                </div>
+                <!-- Contact -->
+                <div>
+                    <h4 class="font-semibold mb-3 text-main">Contact</h4>
+                    <ul class="space-y-2 text-sm text-gray-400">
+                        <li><i class="fas fa-map-pin mr-2"></i>鶴岡市中央町12-8</li>
+                        <li><i class="fas fa-phone mr-2"></i>0238-12-3456</li>
+                        <li><i class="fas fa-clock mr-2"></i>10:00 〜 21:00</li>
+                    </ul>
+                </div>
+            </div>
+            <!-- Copyright -->
+            <div class="border-t border-gray-700 pt-6 text-center">
+                <p class="text-gray-500 text-sm">&copy; 2026 BEAT LINE TSURUOKA All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ==================== Scripts ==================== -->
+    <script>
+        // Mobile Menu Toggle
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const mobileMenu = document.getElementById('mobileMenu');
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+            const icon = mobileMenuBtn.querySelector('i');
+            icon.classList.toggle('fa-bars');
+            icon.classList.toggle('fa-times');
+        });
+
+        // Close mobile menu on link click
+        mobileMenu.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+                const icon = mobileMenuBtn.querySelector('i');
+                icon.classList.add('fa-bars');
+                icon.classList.remove('fa-times');
+            });
+        });
+
+        // FAQ Accordion
+        function toggleFaq(btn) {
+            const content = btn.nextElementSibling;
+            const icon = btn.querySelector('.faq-icon');
+            content.classList.toggle('open');
+            icon.classList.toggle('rotate');
+        }
+
+        // Smooth scroll for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+
+        // Header shadow on scroll
+        window.addEventListener('scroll', () => {
+            const header = document.querySelector('header');
+            if (window.scrollY > 50) {
+                header.classList.add('shadow-md');
+            } else {
+                header.classList.remove('shadow-md');
+            }
+        });
+    </script>
+</body>
+</html>
